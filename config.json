@@ -1,0 +1,13 @@
+{
+  "listen_host": "127.0.0.1",
+  "listen_port": 8080,
+  "proxy_host": "api.deepseek.com",
+  "proxy_protocol": "https",
+  "history_size": 100,
+  "save_interval": 30,
+  "cost_model": "ds-v4-pro",
+  "theme": "light",
+  "language": "zh",
+  "ui_font": "Consolas",
+  "mono_font": "Microsoft YaHei"
+}

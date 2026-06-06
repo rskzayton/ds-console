@@ -1,5 +1,4 @@
-build/
-dist/
+*.exe
+*.pdf
 __pycache__/
-*.spec
-*.pyc
+data/
