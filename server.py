@@ -15,6 +15,7 @@ import argparse
 import asyncio
 import json
 import os
+import sys
 import time
 import hashlib
 from collections import defaultdict
@@ -30,6 +31,12 @@ from aiohttp import web
 UPSTREAM = "https://api.deepseek.com"
 PORT = 9876
 HOST = "127.0.0.1"
+
+# PyInstaller 打包后 data 文件路径
+def _data_path(filename):
+    if getattr(sys, 'frozen', False):
+        return os.path.join(sys._MEIPASS, filename)
+    return os.path.join(os.path.dirname(__file__), filename)
 
 # 人民币定价 (¥ / 百万 tokens)
 PRICING = {
@@ -318,7 +325,7 @@ def extract_model(body: bytes) -> str:
 # ============================================================
 
 async def route_dashboard(request: web.Request):
-    return web.FileResponse(os.path.join(os.path.dirname(__file__), "dashboard.html"))
+    return web.FileResponse(_data_path("dashboard.html"))
 
 
 async def route_sse(request: web.Request):
@@ -372,13 +379,14 @@ a:hover{background:#1a1a2e}.links{margin-top:32px}</style></head><body>
 # ============================================================
 
 def main():
+    global UPSTREAM, PORT, HOST
+
     parser = argparse.ArgumentParser(description="DeepSeek API Console")
     parser.add_argument("--port", type=int, default=PORT, help=f"端口 (默认 {PORT})")
     parser.add_argument("--host", type=str, default=HOST)
     parser.add_argument("--upstream", type=str, default=UPSTREAM, help="DeepSeek API 地址")
     args = parser.parse_args()
 
-    global UPSTREAM, PORT, HOST
     UPSTREAM = args.upstream
     PORT = args.port
     HOST = args.host
